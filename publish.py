@@ -6,6 +6,7 @@
 Site layout on the gh-pages branch:
     bibliothek/index.html       <- ./bibliothek/index.html (landing page)
     <slug>/...                  <- each book's reader folder (HTML, CSS, JS only)
+    acconci-studio/...          <- project gallery, reader and WebP photographs
 
 Only the folders listed in FOLDERS are written. Every other file already on the
 branch (e.g. the Heidegger reader at the site root) is left exactly as it is.
@@ -32,6 +33,7 @@ SUFFIXES = {".html", ".css", ".js"}
 
 # folder on the site -> local folder (HTML, CSS, JS files are published)
 FOLDERS = {
+    "acconci-studio": ROOT / "acconci-studio",
     "bibliothek": ROOT / "bibliothek",
     "substanzbegriff": ROOT / "substanzbegriff" / "reader",
     "erkenntnisproblem-1": ROOT / "erkenntnisproblem" / "reader" / "band-1",
@@ -79,6 +81,9 @@ def site_files() -> dict[str, Path]:
         for path in sorted(folder.iterdir()):
             if path.is_file() and path.suffix in SUFFIXES:
                 files[f"{slug}/{path.name}"] = path
+        if slug == "acconci-studio":
+            for path in sorted((folder / "images").glob("*.webp")):
+                files[f"{slug}/images/{path.name}"] = path
     return files
 
 
