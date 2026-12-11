@@ -11,19 +11,47 @@ a { color: inherit; text-underline-offset: .18em }
 header { border-bottom: 1px solid #bbb; margin-bottom: 1.5rem }
 header a { font-size: .95rem }
 h1 { margin: 1.2rem 0 1rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: normal; line-height: 1.1 }
-ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.3rem 1.65rem }
-li { scroll-margin-top: 1.5rem }
-li a { display: block; text-decoration: none }
-li a:hover .caption > span, li a:focus-visible .caption > span { text-decoration: underline }
-li img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #f5f4f1 }
+#panel-studio ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.3rem 1.65rem }
+#panel-studio li { scroll-margin-top: 1.5rem }
+#panel-studio li a { display: block; text-decoration: none }
+#panel-studio li a:hover .caption > span, #panel-studio li a:focus-visible .caption > span { text-decoration: underline }
+#panel-studio li img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #f5f4f1 }
 .caption { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; margin-top: .55rem; line-height: 1.3; overflow-wrap: anywhere }
 small { color: #555; font-variant-numeric: tabular-nums }
-@media (max-width: 42rem) { ul { grid-template-columns: 1fr; gap: 1.8rem } }
+header h1 { margin-bottom: .6rem }
+[role=tablist] { display: flex; gap: 1.5rem; margin-bottom: -1px }
+[role=tab] { font: inherit; font-size: 1rem; background: none; border: 0; border-bottom: 2px solid transparent; padding: .4rem 0 .55rem; color: #666; cursor: pointer }
+[role=tab][aria-selected=true] { color: #202020; border-bottom-color: #202020 }
+[role=tab]:hover { color: #202020 }
+.panel[hidden] { display: none }
+.intro { max-width: 70ch; margin: 0 0 1.2rem; color: #444; font-size: 1rem }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem }
+.filters button { font: inherit; font-size: .9rem; background: white; color: inherit; border: 1px solid #aaa; border-radius: .2rem; padding: .3rem .65rem; cursor: pointer }
+.filters button[aria-pressed=true] { background: #202020; color: white; border-color: #202020 }
+.filters small { color: inherit; opacity: .7 }
+.work { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.65rem; padding: 1.8rem 0; border-top: 1px solid #ddd; scroll-margin-top: 1rem }
+.work[hidden] { display: none }
+.work h2 { margin: 0 0 .35rem; font-size: 1.35rem; font-weight: normal; line-height: 1.2 }
+.work p { margin: .5rem 0; font-size: 1rem }
+.work .meta { color: #555; margin-top: 0 }
+.work .status, .work .sources { font-size: .88rem; color: #555 }
+.work .sources a { overflow-wrap: anywhere }
+.tag { display: inline-block; font-size: .78rem; letter-spacing: .03em; text-transform: uppercase; padding: .05rem .4rem; border: 1px solid currentColor; border-radius: .2rem; margin-right: .3rem }
+.tag.built { color: #1d5a32 } .tag.temporary { color: #7a4b00 } .tag.proposal { color: #33508a } .tag.unclear { color: #666 }
+.pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; align-content: start }
+.pics a:first-child { grid-column: 1 / -1 }
+.pics img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #f5f4f1 }
+.pics a:first-child img { aspect-ratio: auto; max-height: 30rem; object-fit: contain }
+.pics.none { display: flex; align-self: start; align-items: center; justify-content: center; min-height: 6rem; background: #f5f4f1; color: #999; font-size: .9rem }
+@media (max-width: 50rem) { .work { grid-template-columns: 1fr; gap: 1rem } }
+@media (max-width: 42rem) { #panel-studio ul { grid-template-columns: 1fr; gap: 1.8rem } }
 </style>
 </head>
 <body>
-<header><a href="../bibliothek/index.html">← Bibliothek</a><h1>Acconci Studio</h1></header>
-<main><ul aria-label="Projects">
+<header><a href="../bibliothek/index.html">← Bibliothek</a><h1>Acconci Studio</h1>
+<div role="tablist" aria-label="Sections"><button type="button" role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="true">Studio projects 2000–2012 <small>(source: acconci.com)</small></button><button type="button" role="tab" id="tab-other" aria-controls="panel-other" aria-selected="false" tabindex="-1">Other public works &amp; proposals</button></div></header>
+<main>
+<section id="panel-studio" class="panel" aria-labelledby="tab-studio"><ul aria-label="Projects">
   <li id="card-down-for-us-is-up">
     <a href="reader.html#down-for-us-is-up">
       <img src="images/down-for-us-is-up-01.webp" alt="" loading="eager" decoding="async">
@@ -486,13 +514,455 @@ small { color: #555; font-variant-numeric: tabular-nums }
       <span class="caption"><span>SCREENS FOR A WALKWAY…</span><small>2000</small></span>
     </a>
   </li>
-</ul></main>
+</ul></section>
+<!-- other-works:start -->
+<section id="panel-other" class="panel" aria-labelledby="tab-other">
+<p class="intro">Public works, buildings and site proposals by Vito Acconci and Acconci Studio that the studio website (2000–2012) leaves out: mostly the 1980s and 1990s, plus a few later proposals. Gallery installations, furniture and other objects are not included. This list was compiled by AI-assisted research from the linked sources; anything marked “unconfirmed” could not be checked against a source.</p>
+<div class="filters" role="group" aria-label="Filter by status"><button type="button" data-filter="all" aria-pressed="true">All <small>51</small></button><button type="button" data-filter="built" aria-pressed="false">Built <small>16</small></button><button type="button" data-filter="temporary" aria-pressed="false">Temporary <small>12</small></button><button type="button" data-filter="proposal" aria-pressed="false">Proposal <small>21</small></button><button type="button" data-filter="unclear" aria-pressed="false">Status unclear <small>2</small></button></div>
+  <article id="other-austin-conrac" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Public art for the rental-car facility, Austin-Bergstrom Airport</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 2013 · Austin-Bergstrom International Airport, Austin TX, USA</p>
+    <p>Austin's Art in Public Places program commissioned Acconci Studio in 2013 to design the artwork for the airport's new rental-car facility, and Acconci presented the designs in a public talk that year. The work now installed there is reported to be by Michael Singer Studio. This could not be confirmed.</p>
+    <p class="status">Status: commissioned design, apparently not realized</p>
+    <p class="sources">Sources: <a href="https://austin.culturemap.com/eventdetail/art-after-six-vito-acconci">austin.culturemap.com</a></p></div>
+  </article>
+  <article id="other-new-street-square" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>New Street Square</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 2005 · New Street Square, London, UK</p>
+    <p>Black-and-white paving bands spiral out of the square into the side streets. A green roof warps down into strips of garden, a water roof twists into a water wall, and raised paving forms bleachers facing a projection-screen 'ghost wall'.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="http://web.archive.org/web/2008/http://www.acconci.com/view/183/index.html">acconci.com (archived)</a></p></div>
+  </article>
+  <article id="other-research-station-halley" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Research Station, Halley</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 2004 · Halley, Brunt Ice Shelf, Antarctica</p>
+    <p>A design for the British research station at Halley, described by the studio as a station 'that gives voice to space'. The station actually built there, Halley VI, is by Hugh Broughton Architects. Acconci reworked the design for the 2013 exhibition 'Landing Field' at Bard College.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="https://ccs.bard.edu/museum/exhibitions/308-landing-field-vito-acconci-and-yve-laris-cohen">ccs.bard.edu</a></p></div>
+  </article>
+  <article id="other-twisting-planes-park" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Twisting-Planes Park (Gürtel Median Park)</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 2004–05; revived 2010 · Gürtel median over the U6 line, Vienna, Austria</p>
+    <p>A run of twisting planes made of steel mesh, filled with climbing plants and lights and laid along the median strip of Vienna's ring road. Ramps and openings in the planes make room for a basketball court, a soccer field and an amphitheater. A 2010 report on the city's Gürtel plans still listed it, with its funding unresolved.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="http://web.archive.org/web/2008/http://www.acconci.com/view/114/index.html">acconci.com (archived)</a> · <a href="https://www.falter.at/zeitung/20100317/weniger-prestige-mehr-ideen-fuer-die-problemzonen-am-guertel">falter.at</a></p></div>
+  </article>
+  <article id="other-klein-bottle-playground" class="work" data-cat="proposal">
+    <div class="pics"><a href="images/other-klein-bottle-playground-01.webp"><img src="images/other-klein-bottle-playground-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-klein-bottle-playground-02.webp"><img src="images/other-klein-bottle-playground-02.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-klein-bottle-playground-03.webp"><img src="images/other-klein-bottle-playground-03.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Klein-Bottle Playground</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 2000; revived 2012 · Designed in 2000 with no site; in 2012 planned for the Miami Design District, USA</p>
+    <p>A sphere that sprouts four tubes, each of which curls back and passes through the sphere again, so that children climb and slide between the inside and the outside of one continuous surface. In 2012, when Acconci Studio was Design Miami/'s Designer of the Year, it was announced as a permanent playground for the Miami Design District. There is no evidence it was ever built.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="http://web.archive.org/web/2008/http://www.acconci.com/view/141/index.html">acconci.com (archived)</a> · <a href="https://www.designboom.com/architecture/acconci-studio-is-the-2012-design-miami-designer-of-the-year/">designboom.com</a></p></div>
+  </article>
+  <article id="other-a-city-that-rides-the-garbage-dump" class="work" data-cat="temporary">
+    <div class="pics"><a href="images/other-a-city-that-rides-the-garbage-dump-01.webp"><img src="images/other-a-city-that-rides-the-garbage-dump-01.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>A City That Rides the Garbage Dump</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1999 · Bavel garbage dump, Breda, Netherlands</p>
+    <p>A temporary billboard project at the landfill.</p>
+    <p class="status">Status: temporary public (billboard)</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-hiriya-garbage-dump" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Garbage City (Hiriya Garbage Dump)</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1999 · Hiriya landfill, Tel Aviv, Israel</p>
+    <p>A proposal to turn an 80-meter-high former garbage dump into a city held in place by concrete mesh, with a stadium, offices, houses plugged into the slopes, a power plant running on the dump's methane, wetlands, fields, and a monorail along the top.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="http://web.archive.org/web/2008/http://www.acconci.com/view/302/index.html">acconci.com (archived)</a></p></div>
+  </article>
+  <article id="other-marienhof-plaza" class="work" data-cat="proposal">
+    <div class="pics"><a href="images/other-marienhof-plaza-01.webp"><img src="images/other-marienhof-plaza-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-marienhof-plaza-02.webp"><img src="images/other-marienhof-plaza-02.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Circles in the Square (Marienhof Plaza)</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1998 · Marienhof, Munich, Germany</p>
+    <p>For a square that exists only because wartime bombing cleared it, the studio proposed a 'city inside the city': interlocking spheres holding gardens, a market, a theater, an aviary, a skating bowl, parking, and entrances to the subway, with a swimming pool that reaches down to the station below.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="http://web.archive.org/web/2008/http://www.acconci.com/view/7/index.html">acconci.com (archived)</a></p></div>
+  </article>
+  <article id="other-flying-floors-for-the-main-ticketing-pavilion" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-flying-floors-for-the-main-ticketing-pavilion-01.webp"><img src="images/other-flying-floors-for-the-main-ticketing-pavilion-01.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Flying Floors for the Main Ticketing Pavilion</h2>
+    <p class="meta"><span class="tag built">Built</span> 1998 · Philadelphia International Airport, departures / ticketing pavilion (end of Terminal B), Philadelphia PA, USA</p>
+    <p>Strips of the terrazzo floor swoop up toward the mezzanine while the carpeted mezzanine floor drops down, making an 'indoor park' with seating and plantings.</p>
+    <p class="status">Status: built — reported extant (Burnaway)</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a> · <a href="https://burnaway.org/magazine/permanent-residents-acconci-studios-flying-floors-at-the-philadelphia-international-airport">burnaway.org</a></p></div>
+  </article>
+  <article id="other-walkways-through-the-wall" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-walkways-through-the-wall-01.webp"><img src="images/other-walkways-through-the-wall-01.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Walkways Through the Wall</h2>
+    <p class="meta"><span class="tag built">Built</span> 1998 · Midwest Express Center (now Wisconsin Center), Milwaukee WI, USA</p>
+    <p>Concrete walkways that peel off the plaza and pass through the glass wall into the lobby, curling up into seating at both ends.</p>
+    <p class="status">Status: built — extant</p>
+    <p class="sources">Sources: <a href="https://en.wikipedia.org/wiki/Walkways_Through_the_Wall">en.wikipedia.org</a> · <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-island-on-the-fence" class="work" data-cat="proposal">
+    <div class="pics"><a href="images/other-island-on-the-fence-01.webp"><img src="images/other-island-on-the-fence-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-island-on-the-fence-02.webp"><img src="images/other-island-on-the-fence-02.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-island-on-the-fence-03.webp"><img src="images/other-island-on-the-fence-03.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-island-on-the-fence-04.webp"><img src="images/other-island-on-the-fence-04.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Island on the Fence</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1997 · US–Mexico border fence at the Pacific (Tijuana / San Diego), inSITE97</p>
+    <p>A floating island of sand and rock on a fibreglass base, attached to the border fence where it runs into the ocean. It would drift with the tides so people from either side could rest and swim.</p>
+    <p class="status">Status: unbuilt proposal (permission and cost problems)</p>
+    <p class="sources">Sources: <a href="https://maas1848.umn.edu/s/mexican-american-art-since-1848/item/121600">maas1848.umn.edu</a> · <a href="https://calisphere.org/item/ark:/20775/bb42692255/">calisphere.org</a></p></div>
+  </article>
+  <article id="other-loloma-station" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-loloma-station-01.webp"><img src="images/other-loloma-station-01.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Loloma Station</h2>
+    <p class="meta"><span class="tag built">Built</span> 1997 · Marshall Way &amp; 2nd St, Scottsdale AZ, USA</p>
+    <p>A transit centre designed with architect Douglas Sydnor and landscape architect Angela Dye. Acconci's early models had a spiral ramp lifting riders up for views.</p>
+    <p class="status">Status: built (how much of Acconci's design survives is unconfirmed)</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a> · <a href="https://www.phoenixnewtimes.com/arts-culture/slick-transit-6422837/">phoenixnewtimes.com</a></p></div>
+  </article>
+  <article id="other-park-in-the-water" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-park-in-the-water-01.webp"><img src="images/other-park-in-the-water-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-park-in-the-water-02.webp"><img src="images/other-park-in-the-water-02.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-park-in-the-water-03.webp"><img src="images/other-park-in-the-water-03.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Park in the Water (Park in het Water)</h2>
+    <p class="meta"><span class="tag built">Built</span> 1997 · Johanna Westerdijkplein, Laakhaven / Hollands Spoor, The Hague University of Applied Sciences, The Hague, Netherlands</p>
+    <p>A quarter circle of quay about 40 m across appears to have slid and tilted into the water, taking trees and lamps with it. The tree pits left on the quay become seats.</p>
+    <p class="status">Status: built — extant (photographed 2024)</p>
+    <p class="sources">Sources: <a href="https://www.stroom.nl/en/art-in-the-city/vito-acconci-studio-park-in-het-water-1997">stroom.nl</a> · <a href="https://bkdh.nl/en/kunstwerken/park-in-water/">bkdh.nl</a></p></div>
+  </article>
+  <article id="other-addition-to-metrotech-gardens" class="work" data-cat="temporary">
+    <div class="pics"><a href="images/other-addition-to-metrotech-gardens-01.webp"><img src="images/other-addition-to-metrotech-gardens-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-addition-to-metrotech-gardens-02.webp"><img src="images/other-addition-to-metrotech-gardens-02.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Addition to MetroTech Gardens</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1996 (1 Jul–31 Aug) · MetroTech Center, Brooklyn NY, USA</p>
+    <p>Chain-link stretched across a vacant lot between two fenced gardens, with ivy grown over it to make a raised 'horizontal plane of landscape'.</p>
+    <p class="status">Status: temporary public</p>
+    <p class="sources">Sources: <a href="https://www.publicartfund.org/exhibitions/view/addition-to-metrotech-gardens/">publicartfund.org</a></p></div>
+  </article>
+  <article id="other-high-rise-of-trees" class="work" data-cat="temporary">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>High Rise of Trees</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1996 · Atlanta GA, USA</p>
+    <p>A temporary urban park installation.</p>
+    <p class="status">Status: temporary public (unconfirmed beyond the studio's list)</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-house-up-a-building-park-up-a-building" class="work" data-cat="temporary">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>House Up a Building / Park Up a Building</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1996 · Santiago de Compostela, Spain (on a museum facade)</p>
+    <p>Portable housing units and a park that climb up the outside of a building.</p>
+    <p class="status">Status: temporary public</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a> · <a href="https://www.artforum.com/events/vito-acconci-4-212081/">artforum.com</a></p></div>
+  </article>
+  <article id="other-school-on-the-ground" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-school-on-the-ground-01.webp"><img src="images/other-school-on-the-ground-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-school-on-the-ground-02.webp"><img src="images/other-school-on-the-ground-02.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-school-on-the-ground-03.webp"><img src="images/other-school-on-the-ground-03.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-school-on-the-ground-04.webp"><img src="images/other-school-on-the-ground-04.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-school-on-the-ground-05.webp"><img src="images/other-school-on-the-ground-05.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>School on the Ground (Untitled)</h2>
+    <p class="meta"><span class="tag built">Built</span> 1995 · P.S. 3 courtyard, La Fontaine Ave &amp; E. 180th St, Bronx NY, USA</p>
+    <p>The surrounding school facade copied onto the courtyard ground in brick, concrete, mirror and steel, with black concrete 'windows' that serve as seats and planters.</p>
+    <p class="status">Status: built — presumed extant</p>
+    <p class="sources">Sources: <a href="https://www.lehman.edu/public-art-bronx/art/inventory/">lehman.edu</a> · <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-project-1-for-tachikawa-city" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-project-1-for-tachikawa-city-01.webp"><img src="images/other-project-1-for-tachikawa-city-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-project-1-for-tachikawa-city-02.webp"><img src="images/other-project-1-for-tachikawa-city-02.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Project #1 for Tachikawa City</h2>
+    <p class="meta"><span class="tag built">Built</span> 1994 · Faret Tachikawa, Tachikawa (Tokyo), Japan</p>
+    <p>Half a car set at the curb: from the street it is a bollard blocking cars, and from the sidewalk it is a bench.</p>
+    <p class="status">Status: built — current status unconfirmed</p>
+    <p class="sources">Sources: <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a> · <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-project-for-a-community-center-avenue-des-narcisses" class="work" data-cat="proposal">
+    <div class="pics"><a href="images/other-project-for-a-community-center-avenue-des-narcisses-02.webp"><img src="images/other-project-for-a-community-center-avenue-des-narcisses-02.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Project for a Community Center, Avenue des Narcisses</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1994 (listed 'to be built, 1998') · Chenôve, France</p>
+    <p>Earthworks reshape an empty two-level lot into an upper park and a lower street with 60 parking spaces, plus a sunken town square, amphitheatre, courts, playground and market.</p>
+    <p class="status">Status: proposal — whether it was built is unconfirmed</p>
+    <p class="sources">Sources: <a href="https://aup.e-flux.com/project/vito-aconci/">aup.e-flux.com</a> · <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-proposal-for-a-flying-park-on-main-street" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for a 'flying park' on Main Street</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1994 · Dayton OH, USA</p>
+    <p>A grass traffic island fitted with wing-shaped steel grating, planters and mirrored wings.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-extra-spheres-for-klapper-hall" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-extra-spheres-for-klapper-hall-01.webp"><img src="images/other-extra-spheres-for-klapper-hall-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-extra-spheres-for-klapper-hall-02.webp"><img src="images/other-extra-spheres-for-klapper-hall-02.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Extra Spheres for Klapper Hall (More Balls for Klapper Hall)</h2>
+    <p class="meta"><span class="tag built">Built</span> 1993–95 · Plaza outside Klapper Hall, Queens College (CUNY), Flushing NY, USA</p>
+    <p>New granite spheres of various sizes added to the plaza's existing ones, cut open into seats, passages and lit acrylic light sources.</p>
+    <p class="status">Status: built — extant but badly damaged (lights out since about 2007; some half-spheres judged unsafe)</p>
+    <p class="sources">Sources: <a href="https://www.theartnewspaper.com/2024/05/13/queens-college-city-university-new-york-art-collection-damage">theartnewspaper.com</a> · <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-personal-river" class="work" data-cat="temporary">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Personal River</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1993 · Newcastle upon Tyne, UK (possibly part of the 1993 Tyne International — unconfirmed)</p>
+    <p>A temporary riverside park installation. No further details found.</p>
+    <p class="status">Status: temporary public</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a> · <a href="https://www.kunstradio.at/BIOS/acconcibio.html">kunstradio.at</a></p></div>
+  </article>
+  <article id="other-proposal-for-laakhaven-hollands-spoor" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for Laakhaven / Hollands Spoor ('mega plan')</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1993 · Laakhaven, The Hague, Netherlands</p>
+    <p>A large plan mixing land and water, with landmasses pivoting into the water channel. It was shown in Stroom's 1993 exhibition 'Models and projects for streets, squares and parks'.</p>
+    <p class="status">Status: unbuilt proposal (scaled down into Park in the Water, 1997)</p>
+    <p class="sources">Sources: <a href="https://www.quartair.nl/stroom-vito-acconci/">quartair.nl</a> · <a href="https://www.stroom.nl/en/art-in-the-city/vito-acconci-studio-park-in-het-water-1997">stroom.nl</a></p></div>
+  </article>
+  <article id="other-renovation-of-storefront-for-art-and-architecture" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-renovation-of-storefront-for-art-and-architecture-01.webp"><img src="images/other-renovation-of-storefront-for-art-and-architecture-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-renovation-of-storefront-for-art-and-architecture-02.webp"><img src="images/other-renovation-of-storefront-for-art-and-architecture-02.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-renovation-of-storefront-for-art-and-architecture-03.webp"><img src="images/other-renovation-of-storefront-for-art-and-architecture-03.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-renovation-of-storefront-for-art-and-architecture-04.webp"><img src="images/other-renovation-of-storefront-for-art-and-architecture-04.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Renovation of Storefront for Art and Architecture (Wall Machine)</h2>
+    <p class="meta"><span class="tag built">Built</span> 1993 · 97 Kenmare St, New York NY, USA</p>
+    <p>With Steven Holl: the gallery's facade was replaced by 12 hinged panels made of concrete mixed with recycled fibre. The panels pivot open to the street and serve as doors, tables and benches.</p>
+    <p class="status">Status: built — extant (restored 2008)</p>
+    <p class="sources">Sources: <a href="https://www.stevenholl.com/?p=273">stevenholl.com</a> · <a href="https://artsandculture.google.com/asset/the-facade-finished-project-steven-holl-vito-acconci/VAGVO9zlZcvKmQ">artsandculture.google.com</a> · <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-personal-island" class="work" data-cat="temporary">
+    <div class="pics"><a href="images/other-personal-island-01.webp"><img src="images/other-personal-island-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-personal-island-02.webp"><img src="images/other-personal-island-02.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Personal Island</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1992 (garden show); 1994 Zwolle · Netherlands garden show, 1992 (probably Floriade, Zoetermeer — unconfirmed); Zwolle, Netherlands, 1994</p>
+    <p>A rowboat sunk into the land with a tree growing from its bow, paired with a boat on the water carrying a grass plane, so a rower can row 'her island' out.</p>
+    <p class="status">Status: temporary public (four-month 1992 showing); Zwolle installation status unconfirmed</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a> · <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a> · <a href="https://www.303gallery.com/gallery-exhibitions/a-perfect-day">303gallery.com</a></p></div>
+  </article>
+  <article id="other-wall-of-ground" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-wall-of-ground-01.webp"><img src="images/other-wall-of-ground-01.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Wall of Ground (also Earth Wall / Dirt Wall)</h2>
+    <p class="meta"><span class="tag built">Built</span> 1992 · Arvada Center for the Arts and Humanities, Arvada CO, USA</p>
+    <p>A glass-and-steel wall filled with layers of earth (about 24 ft high) that climbs the building's wall from outside to inside, with niches to sit in.</p>
+    <p class="status">Status: built — current status unconfirmed</p>
+    <p class="sources">Sources: <a href="https://en.wikipedia.org/wiki/Vito_Acconci">en.wikipedia.org</a> · <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a> · <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-land-of-boats" class="work" data-cat="built">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Land of Boats (Land of the Boats)</h2>
+    <p class="meta"><span class="tag built">Built</span> 1991 · St. Aubin Park (Atwater St.), Detroit MI, USA</p>
+    <p>A playground in a riverfront park, described as his first public project in Detroit.</p>
+    <p class="status">Status: built — demolished (date unconfirmed)</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a> · <a href="https://www.kunstradio.at/BIOS/acconcibio.html">kunstradio.at</a> · <a href="https://www.metrotimes.com/news/art-bar-2181062/">metrotimes.com</a></p></div>
+  </article>
+  <article id="other-proposal-for-a-revenue-center" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for a revenue center</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1991 · Raleigh NC, USA</p>
+    <p>A trench around the building, turning it into an island lit from below.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-the-promenade-ribbon" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-the-promenade-ribbon-01.webp"><img src="images/other-the-promenade-ribbon-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-the-promenade-ribbon-02.webp"><img src="images/other-the-promenade-ribbon-02.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>The Promenade Ribbon (Embarcadero Ribbon)</h2>
+    <p class="meta"><span class="tag built">Built</span> 1991–94 (installed c.1995) · Embarcadero waterfront promenade, San Francisco CA, USA</p>
+    <p>A bench-height strip of concrete with fibre-optic-lit glass block running about 2–2.5 miles along the waterfront. Made with Stanley Saitowitz and Barbara Stauffacher Solomon; Acconci later withdrew.</p>
+    <p class="status">Status: built — extant, partly altered (skate-stoppers added 1999; plans to flatten sections)</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a> · <a href="https://www.saitowitz.com/embarcadero-ribbon">saitowitz.com</a></p></div>
+  </article>
+  <article id="other-proposal-for-a-city-square" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for a city square</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> unconfirmed (early–mid 1990s) · Amiens, France</p>
+    <p>Shrunken 'ghost' copies of the surrounding facades moved toward the square's centre, with benches set into their ground-floor windows.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-proposal-for-a-housing-complex" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for a housing complex</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1990 · Regensburg, Germany</p>
+    <p>Copies of the housing roofs toppled into the shared yard, where they act as hills, a bridge, a shelter and a floating boat.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-proposal-for-bus-shelters-longview-elementary-school" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for bus shelters, Longview Elementary School</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1990 · Phoenix AZ, USA</p>
+    <p>Bus shelters made from scattered, tilted copies of the school's walls and roofs, with chalkboard undersides.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-proposal-for-expo-92" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for Expo '92</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1990 · Expo '92 grounds, Seville, Spain</p>
+    <p>A half-submerged concrete sphere next to the fair's raised globe, with smaller globes, a spiral ramp and mirrored interior walls.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-proposal-for-tidal-bridges" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for tidal bridges</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> unconfirmed (early–mid 1990s) · River Mersey, Liverpool, UK</p>
+    <p>Floating bridges in a river cut that rise and fall with the tide.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-floor-clock" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-floor-clock-01.webp"><img src="images/other-floor-clock-01.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Floor Clock (Floor Clock II)</h2>
+    <p class="meta"><span class="tag built">Built</span> 1989 (temporary); moved here 1992 · Equitable Building Plaza, Chicago (1989); now Ogden Plaza, Cityfront Center, Chicago IL, USA</p>
+    <p>A clock face about 72 ft across set into the plaza, with seat-height granite numerals. Its moving minute hand was meant to pass the people sitting on them.</p>
+    <p class="status">Status: built — extant; moving hands missing</p>
+    <p class="sources">Sources: <a href="https://chicagopublicart.blogspot.com/2013/08/floor-clock-ii.html">chicagopublicart.blogspot.com</a> · <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-proposal-for-city-hall" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for City Hall</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1989 · Las Vegas NV, USA</p>
+    <p>A giant mirrored cross peeling away from the City Hall facade, with water running down it into a pool.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-proposal-for-courthouse-plaza" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for courthouse plaza</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1989 · Carson City NV, USA</p>
+    <p>A half-size copy of the courthouse, half sunk into the ground, with a lawn on its roof.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+  <article id="other-birth-of-the-car-birth-of-the-boat" class="work" data-cat="temporary">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Birth of the Car / Birth of the Boat</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1988 · Three Rivers Arts Festival, Pittsburgh PA, USA</p>
+    <p>A temporary fountain.</p>
+    <p class="status">Status: temporary public</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a> · <a href="https://www.kunstradio.at/BIOS/acconcibio.html">kunstradio.at</a></p></div>
+  </article>
+  <article id="other-face-of-the-earth-3" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-face-of-the-earth-3-01.webp"><img src="images/other-face-of-the-earth-3-01.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Face of the Earth #3</h2>
+    <p class="meta"><span class="tag built">Built</span> 1988 · Laumeier Sculpture Park (South Lawn), St. Louis MO, USA</p>
+    <p>A sunken 'smiley-face' park carved into the earth from concrete, gravel, sod and earth (58 × 394 × 342 in.), with seating in the facial features.</p>
+    <p class="status">Status: built — extant</p>
+    <p class="sources">Sources: <a href="https://racstl.org/public-art/face-of-the-earth-3/">racstl.org</a> · <a href="https://laumeiersculpturepark.org/vito-acconci">laumeiersculpturepark.org</a></p></div>
+  </article>
+  <article id="other-face-of-the-earth-ii" class="work" data-cat="unclear">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Face of the Earth II</h2>
+    <p class="meta"><span class="tag unclear">Status unclear</span> 1988 · C.W. Post College (LIU), Brookville NY, USA</p>
+    <p>A version of the face-shaped miniature park. Known only from the studio's list.</p>
+    <p class="status">Status: unconfirmed</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-garden-with-fountain" class="work" data-cat="temporary">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Garden with Fountain</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1988 · World Financial Center, New York NY, USA</p>
+    <p>A temporary fountain and planter. Known only from the studio's list.</p>
+    <p class="status">Status: temporary public</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-house-of-cars-ii" class="work" data-cat="unclear">
+    <div class="pics"><a href="images/other-house-of-cars-ii-01.webp"><img src="images/other-house-of-cars-ii-01.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>House of Cars II</h2>
+    <p class="meta"><span class="tag unclear">Status unclear</span> 1988 · Greenville OH, USA (as given by the studio; unconfirmed)</p>
+    <p>A second car-built 'urban park'. Known only from the studio's list.</p>
+    <p class="status">Status: unconfirmed</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-garden-of-columns" class="work" data-cat="built">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Garden of Columns (Town Square for Workers)</h2>
+    <p class="meta"><span class="tag built">Built</span> 1987 · Coca-Cola USA headquarters, Atlanta GA, USA</p>
+    <p>An indoor 'town square' for company employees.</p>
+    <p class="status">Status: built (one of his two permanent commissions as of 1988); current status unconfirmed</p>
+    <p class="sources">Sources: <a href="https://www.moma.org/documents/moma_catalogue_2156_300189464.pdf">moma.org</a> · <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-proposal-for-spanish-landing" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for Spanish Landing</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1987 · Spanish Landing park, San Diego CA (between the bay and the airport)</p>
+    <p>Sailboats set into the grass as seats, surrounded by airplane-shaped 'islands' (one filled with sand, one a wading pool, one for climbing). Some read the airplanes as a crash reference and it became a citywide controversy.</p>
+    <p class="status">Status: unbuilt — won a public-art commission but was never built; the Port later turned it down (rejection known from a snippet only)</p>
+    <p class="sources">Sources: <a href="https://www.moma.org/documents/moma_catalogue_2156_300189464.pdf">moma.org</a> · <a href="https://voiceofsandiego.org/?p=234408">voiceofsandiego.org</a></p></div>
+  </article>
+  <article id="other-house-on-the-ground" class="work" data-cat="temporary">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>House on the Ground</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1986 · New Mexico State University, Las Cruces NM, USA</p>
+    <p>A small plaza work on campus. No description or current status found.</p>
+    <p class="status">Status: unconfirmed — MoMA (1988) calls it a permanent commission; the studio lists it as a temporary 'miniature plaza'</p>
+    <p class="sources">Sources: <a href="https://www.moma.org/documents/moma_catalogue_2156_300189464.pdf">moma.org</a> · <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-palladium-underground" class="work" data-cat="built">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Palladium Underground (Garden of Bodies)</h2>
+    <p class="meta"><span class="tag built">Built</span> 1986 · The Palladium nightclub, New York NY, USA</p>
+    <p>A basement lounge designed by Acconci for the club.</p>
+    <p class="status">Status: built interior — presumably lost when the building was redeveloped (unconfirmed)</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a> · <a href="https://www.moma.org/documents/moma_catalogue_2156_300189464.pdf">moma.org</a></p></div>
+  </article>
+  <article id="other-face-of-the-earth" class="work" data-cat="temporary">
+    <div class="pics"><a href="images/other-face-of-the-earth-01.webp"><img src="images/other-face-of-the-earth-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-face-of-the-earth-02.webp"><img src="images/other-face-of-the-earth-02.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Face of the Earth</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1984–85 · Pratt, Brooklyn (1984); Zone, Springfield MA; City Hall Park, New York (10 Jan–13 Sep 1985)</p>
+    <p>A stepped, Astroturf-covered mini-park shaped like a face (32 × 28 ft), with seats in the eyes, nose and mouth.</p>
+    <p class="status">Status: temporary public</p>
+    <p class="sources">Sources: <a href="https://www.publicartfund.org/exhibitions/view/face-of-the-earth">publicartfund.org</a> · <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a></p></div>
+  </article>
+  <article id="other-house-of-cars" class="work" data-cat="temporary">
+    <div class="pics"><a href="images/other-house-of-cars-01.webp"><img src="images/other-house-of-cars-01.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>House of Cars</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1984 · Langton Arts, San Francisco, USA</p>
+    <p>An outdoor 'urban park' or shelter made of stacked junked cars, listed by the studio as temporary. Exact site details unconfirmed.</p>
+    <p class="status">Status: temporary public</p>
+    <p class="sources">Sources: <a href="https://acconcistudio.wordpress.com/about/">Acconci Studio works list</a> · <a href="https://www.moma.org/documents/moma_catalogue_2156_300189464.pdf">moma.org</a></p></div>
+  </article>
+  <article id="other-sub-urb" class="work" data-cat="temporary">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Sub-Urb</h2>
+    <p class="meta"><span class="tag temporary">Temporary</span> 1983 · Artpark, Lewiston NY, USA</p>
+    <p>A house about 100 ft long set into the ground upside down, roof downward. Visitors entered through sliding floor panels stencilled with words that change as the panels move.</p>
+    <p class="status">Status: temporary public (removal date unconfirmed)</p>
+    <p class="sources">Sources: <a href="https://www.moma.org/documents/moma_catalogue_2156_300189464.pdf">moma.org</a></p></div>
+  </article>
+  <article id="other-way-station-i" class="work" data-cat="built">
+    <div class="pics"><a href="images/other-way-station-i-01.webp"><img src="images/other-way-station-i-01.webp" alt="" loading="lazy" decoding="async"></a><a href="images/other-way-station-i-02.webp"><img src="images/other-way-station-i-02.webp" alt="" loading="lazy" decoding="async"></a></div>
+    <div class="text"><h2>Way Station I (Study Chamber)</h2>
+    <p class="meta"><span class="tag built">Built</span> 1983 (rebuilt 2013) · Middlebury College, Middlebury VT, USA; now by the pond behind Mahaney Arts Center</p>
+    <p>Acconci's first permanent site work: a metal shed with flag images, mirror glass and sliding panels that spell GOD/MAN/DOG inside. Students damaged it repeatedly and burned it in 1985.</p>
+    <p class="status">Status: built — set on fire May 1985; reinstalled 2013 (extant)</p>
+    <p class="sources">Sources: <a href="https://www.middlebury.edu/museum/collections/public-art/artists-and-exhibits/vito-acconci">middlebury.edu</a> · <a href="https://www.kunstradio.at/BIOS/acconcibio.html">kunstradio.at</a></p></div>
+  </article>
+  <article id="other-proposal-for-two-convention-centers" class="work" data-cat="proposal">
+    <div class="pics none"><span>No image found</span></div>
+    <div class="text"><h2>Proposal for two convention centers (clock faces joined across the street)</h2>
+    <p class="meta"><span class="tag proposal">Proposal</span> 1981 · San Francisco, USA</p>
+    <p>Clock faces on two facing convention-center buildings, with hands reaching across the street to join them.</p>
+    <p class="status">Status: unbuilt proposal</p>
+    <p class="sources">Sources: <a href="https://1995-2015.undo.net/Pinto/Eng/facconci.htm">Acconci lecture text (undo.net)</a></p></div>
+  </article>
+</section>
+<!-- other-works:end -->
+</main>
 <script>
 // Resolve project links from the earlier single-page reader.
 const slug = location.hash.slice(1);
 if (slug && document.getElementById('card-' + slug)) {
   location.replace('reader.html#' + slug);
 }
+// Tabs: #other (or #other-<work>) opens the second panel.
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function show(id, push) {
+  for (const t of tabs) {
+    const on = t.getAttribute('aria-controls') === 'panel-' + id;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  }
+  if (push) history.replaceState(null, '', id === 'studio' ? location.pathname : '#' + id);
+}
+for (const t of tabs) {
+  t.addEventListener('click', () => show(t.getAttribute('aria-controls').slice(6), true));
+  t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const next = tabs[(tabs.indexOf(t) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus(); next.click();
+  });
+}
+show(slug === 'other' || slug.startsWith('other-') ? 'other' : 'studio', false);
+if (slug.startsWith('other-')) document.getElementById(slug)?.scrollIntoView();
+
+// Status filter for the second panel.
+const filterButtons = document.querySelectorAll('.filters button');
+for (const b of filterButtons) b.addEventListener('click', () => {
+  for (const o of filterButtons) o.setAttribute('aria-pressed', o === b);
+  for (const w of document.querySelectorAll('.work')) w.hidden = b.dataset.filter !== 'all' && w.dataset.cat !== b.dataset.filter;
+});
 </script>
 </body>
 </html>
